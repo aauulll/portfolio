@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="aurora">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auliya Nurrahma — Web &amp; Interactive Maker</title>
+  <meta name="description" content="Portofolio Auliya Nurrahma (zumadev): web app, game, dan eksperimen interaktif dengan HTML, CSS, dan JavaScript.">
+  <meta name="theme-color" content="#090A0F">
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23090A0F'/%3E%3Crect x='6' y='6' width='52' height='52' rx='13' fill='url(%23g)'/%3E%3Cpath d='M20 44 32 18l12 26M25 36h14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Orb cahaya di belakang elemen -->
+  <div class="orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="orb orb-4"></span>
+  </div>
+
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Navbar floating -->
+  <header class="nav-wrap">
+    <nav class="nav glass" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="zumadev, ke beranda">
+        <span class="brand-mark">Z</span>
+        <span class="brand-name">zumadev</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" data-nav>Home</a></li>
+        <li><a href="#projects" data-nav>Projects</a></li>
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Ganti warna tema">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span class="theme-label" id="theme-label">Aurora</span>
+        </button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="section hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Terbuka untuk proyek baru</p>
+          <h1>Halo, saya <span class="grad-text">Auliya Nurrahma</span><span class="alias"> a.k.a. zumadev</span></h1>
+          <p class="tagline">Web &amp; Interactive Maker</p>
+          <p class="lead">
+            Saya membangun web app, game kecil, dan eksperimen visual yang terasa hidup di browser 
+            tanpa framework berat, fokus pada detail, kecepatan, dan pengalaman pengguna.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">Lihat Proyek</a>
+            <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <aside class="hero-card glass" data-reveal aria-label="Ringkasan singkat">
+          <div class="hero-card-top">
+            <span class="avatar" aria-hidden="true">KAP</span>
+            <div>
+              <strong>Auliya Nurrahma</strong>
+              <span class="muted">Front-end Developer</span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><span class="stat-num" data-project-count>0</span><span class="stat-label">Proyek</span></div>
+            <div class="stat"><span class="stat-num">2+</span><span class="stat-label">Tahun belajar</span></div>
+            <div class="stat"><span class="stat-num">6</span><span class="stat-label">Website</span></div>
+          </div>
+          <p class="hero-card-note"><span class="dot-live" aria-hidden="true"></span> Sedang membuat: generator UI kaca interaktif</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Portofolio</p>
+          <h2>Proyek Pilihan</h2>
+          <p class="section-sub">Klik kartu untuk melihat detail, fitur, dan tech stack.</p>
+        </header>
+
+        <div class="filters" id="filters" role="group" aria-label="Filter kategori proyek" data-reveal></div>
+
+        <div class="grid" id="project-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT & SKILLS -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Tentang</p>
+          <h2>About &amp; Skills</h2>
+        </header>
+
+        <div class="about-grid">
+          <article class="panel glass" data-reveal>
+            <h3>Siapa saya</h3>
+            <p>
+              Saya Auliya, developer web yang suka memadukan desain dan logika. Awalnya iseng membuat
+              game kecil dengan canvas, lalu jatuh cinta pada dunia front-end dan animasi di browser.
+            </p>
+            <p>
+              Saya percaya antarmuka yang baik itu cepat, mudah diakses, dan enak dipandang.
+              Di luar kode, saya suka membaca tentang desain, mencoba tools baru, dan ngopi.
+            </p>
+            <ul class="facts">
+              <li><span>Fokus</span><strong>Front-end &amp; Interaktif</strong></li>
+              <li><span>Bahasa</span><strong>Indonesia, English</strong></li>
+              <li><span>Status</span><strong>Freelance &amp; kolaborasi</strong></li>
+            </ul>
+          </article>
+
+          <article class="panel glass" data-reveal>
+            <h3>Skills</h3>
+            <div id="skills"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact panel glass" data-reveal>
+          <p class="eyebrow">Kontak</p>
+          <h2>Ayo bikin sesuatu yang keren</h2>
+          <p class="section-sub">
+            Punya ide, proyek, atau sekadar ingin menyapa? Silahkan kirim pesan ke saya.
+          </p>
+          <div class="contact-actions">
+            <button class="btn btn-primary" id="copy-email" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+              Copy Email
+            </button>
+            <a class="btn btn-ghost" id="mail-link" href="#">Kirim via aplikasi email</a>
+          </div>
+          <ul class="socials" id="socials"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Portfolio Auliya Nurrahma.</p>
+    </div>
+  </footer>
+
+  <!-- Modal detail proyek -->
+  <div class="modal" id="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel glass" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal-close" type="button" data-close aria-label="Tutup detail proyek">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div id="modal-thumb"></div>
+      <div class="modal-body">
+        <span class="badge" id="modal-category"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+        <h4>Fitur utama</h4>
+        <ul class="features" id="modal-features"></ul>
+        <h4>Tech stack</h4>
+        <ul class="tags" id="modal-stack"></ul>
+        <div class="card-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
